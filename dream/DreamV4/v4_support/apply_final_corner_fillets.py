@@ -21,7 +21,7 @@ volume_residual=abs((new.Volume-old.Volume)-(sum(x.Volume for x in adds)-sum(x.V
 volume_tolerance=max(.001,old.Volume*1e-6)
 assert volume_residual<volume_tolerance,(volume_residual,volume_tolerance)
 print('Localized corner changes isolated',flush=True)
-D=A.openDocument(os.path.join(ROOT,'dreamV3-enclosure.FCStd'))
+D=A.openDocument(os.path.join(os.path.dirname(ROOT),'DreamV3','dreamV3-enclosure.FCStd'))
 checked=0;collisions=[]
 for o in D.DreamV3.OutListRecursive:
  if not hasattr(o,'Shape') or not o.Shape.Solids:continue

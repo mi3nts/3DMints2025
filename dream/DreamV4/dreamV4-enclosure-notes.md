@@ -1,14 +1,16 @@
 # DREAM V4 — smooth structural fillets and four-corner vents
 
-Updated 2026-11-15 with additional bridge-to-pillar fillets and a verified middle-pillar M3 nut slot. The smooth floor roots and four-corner stretch vent pattern are retained. Additional revision for Formlabs White Resin V5 at 0.10 mm layer height. V3 is retained unchanged. V4 uses removable, side-loaded hex nuts instead of the V3 glued inserts. Dimensions below are millimetres.
+Updated 2026-11-24: threefold vent grid, nominally flush M2 collar heads, and a separate clip-on switch extension. The base and its bridge fillets are unchanged. Designed for Formlabs White Resin V5 at 0.10 mm layer height. V4 uses removable side-loaded hex nuts. Dimensions below are millimetres.
 
 ## Files
 
 - `dreamV4-enclosure.FCStd`: complete assembly, with Top, Bottom, MINTS icon and Dream V3 electronics references.
 - `dreamV4-Base.FCStd`: base and the three sensor spacers.
-- `dreamV4-Top.FCStd`: cover, USB collar/clamp and MINTS icon.
+- `dreamV4-Top.FCStd`: cover, USB collar/clamp, switch extension and MINTS icon.
+- `dreamV4-SwitchExtension.FCStd` and `.stl`: separate printable switch cap; the hidden switch solid in the CAD file is reference-only.
 - `dreamV4-NutFitCoupon.FCStd`: fit coupon CAD.
-- `dreamV4-print-meshes.zip`: nine individual printable STLs, including the coupon and logo.
+- `dreamV4-print-meshes.zip`: ten individual printable STLs, including the coupon and logo.
+- `dreamV4-top-airflow-preview.png`: dense cover, flush collar and separate cap detail.
 - `dreamV4-enclosure-preview.png`: views rendered from the actual CAD geometry.
 - `dreamV4-design-details.png`: column-root and cover nut-slot close-ups.
 - `dreamV4-bridge-details.png`: side and middle bridge-junction close-ups, including the middle-pillar nut slot.
@@ -47,12 +49,22 @@ Load all nuts before fitting the electronics. The screw captures each nut after 
 ## Top and USB holder
 
 - The USB retaining collar is recessed into the rear wall. Its outside face is at Z73, coincident with the flat rear enclosure surface; there is 0.20 mm perimeter clearance per side and 0.20 mm depth clearance behind it.
-- Two M2 screws retain the collar in side-loaded nuts inside the cradle rails. Ø4.30 ×2.20 counterbores put nominal 2 mm high heads 0.20 mm below the collar face. Nuts remain fully inside the enclosure.
+- Two M2 screws retain the collar in side-loaded nuts inside the cradle rails. Ø4.30 ×2.00 counterbores seat nominal Ø3.80 ×2.00 heads flush with the collar and rear cover. The counterbore floor is Z71 and the head top/cover face is Z73; the floor was raised 0.20 from the previous version. Nuts remain fully inside the enclosure.
 - The inner cable clamp uses another two side-loaded M2 nuts. Its slots allow 6 mm fore/aft travel. Recessed slots also put the screw heads 0.20 mm below the clamp face. The clamp is 4.6 mm thick and has enlarged end margins around its head recesses.
 - The cradle remains **provisional for the cable housing**: 18×10 housing clearance, 11×5.5 collar throat. Confirm the actual extension cable housing and plug engagement before printing; the linked cable had no reliable supplied housing dimensions. Packing shims can accommodate a smaller housing.
 - Four cover closure posts also use M3 nut traps, so this revision does not require glued inserts.
-- Each side has a four-corner stretch pattern: a 3×3 circular center zone (Ø2.30), progressively elongated elliptical holes toward the perimeter, and diagonal corner holes measuring 6.21×1.90. Hole rows bow inward between the four corner anchors. The measured minimum ligament between adjacent holes is 2.55 mm. The rear wall follows the same field, with holes omitted around the USB cradle and switch guide. This is a geometric interpretation of the supplied fabric reference, not a hyperelastic simulation. Vent airflow has not been physically measured.
-- The stepped logo seat, 0.9 mm proud MINTS face, 14×6 rear switch access and overall mating footprint are retained from V3.
+- The hole grid increases from 11×7 (77) to 21×11 (231) per unblocked wall: exactly three times as many grid positions. After rear USB/switch exclusions there are **827 openings**, versus 272 previously. The slightly taller 88×45 field preserves the curved rows and diagonal elongated corners; central holes remain circular. Individual ellipse sizes are reduced where needed to maintain a measured **1.423 mm minimum ligament**. Circular centers reach Ø2.00 and the longest corner holes are 4.59. Main wall thickness remains 4.5; corner posts and the perimeter frame remain intact.
+- Projected open area increases from **1506.68 to 2675.28 mm² (+77.56%)**. This is an opening-area measurement, not a measured airflow or thermal-performance result. No impact or airflow testing has been performed.
+- The stepped logo seat and 0.9 mm proud MINTS face are retained. The switch aperture is now **14×8**, with an 18×12 guide and nominal 2 mm guide walls, allowing the clip socket to pass from outside during installation.
+
+## Clip-on switch extension
+
+- Based on the supplied [E-Switch EG1224 drawing](https://configured-product-images.s3.amazonaws.com/2D/specs/EG1224.pdf) and the actual actuator in the assembly: nominal 5×4 head, 4 mm slide travel. This cap is not a universal switch knob.
+- The 5.50×4.50 socket has two hooks that engage the narrow neck behind the actuator shoulder. Its rigid rear collar transfers slide force; rounded slot ends relieve the spring roots. A second pair of long, thin guide clips catches behind the cover guide, so retention does not rely only on the small actuator shoulder. Return ramps allow deliberate removal; actual retention force is untested.
+- The shank is 6.2×7.0 with a solid central section around the clip reliefs. A rounded 9×10 external paddle projects **3.5 mm** beyond the cover. Its shoulder limits inward overtravel.
+- Assemble the electronics and cover first, align the cap with the switch’s current position, and press it straight through the rear guide until the clips engage. Slide it through the 4 mm travel; do not force it against a hard stop. The geometry was checked at nine positions and for a straight insertion path with the snap arms allowed to flex.
+- Wash the open clip slots thoroughly and fully post-cure before fitting. Keep print supports off the hook faces, socket, spring slots and sliding surfaces. The narrow hook detail should be checked carefully at 0.10 mm layers. Test the cured cap on the physical switch before regular use; actuator manufacturing tolerance and resin shrinkage can change fit. If it binds or requires excessive force, adjust the socket allowance before printing another part.
+- [Formlabs’ snap-fit guidance](https://formlabs.com/blog/designing-3d-printed-snap-fit-enclosures/) emphasizes geometry, material behavior and tolerancing. White V5 is retained as requested; geometric clearance and capture checks do not establish elastic life or pull-off strength.
 
 ## Fit coupon and assembly
 
@@ -64,9 +76,10 @@ Use the new V4 STLs in a new PreForm job. Orient and support parts so supports d
 
 ## Validation and remaining limits
 
-- All seven structural/spacing components are valid, closed, single-solid FreeCAD shapes. The final assembly and both standalone files reopen successfully in FreeCAD’s native engine.
-- All nine STL files are watertight, without non-manifold edges or unmatched triangle edges.
+- All eight structural/spacing components are valid, closed, single-solid FreeCAD shapes. The final assembly and both standalone files reopen successfully in FreeCAD’s native engine.
+- All ten STL files are watertight, without non-manifold edges or unmatched triangle edges.
 - All 17 actual nut envelopes and continuous insertion sweeps fit. Antirotation contact is present; nuts do not collide with each other, including the staggered pair.
+- The updated top, collar and cap are valid closed solids, and their three current STLs are watertight. All eight cover nut seats were rechecked; unchanged base meshes retain their prior validation. The cap was checked against 718 retained reference solids, with the switch actuator moved through its specified travel.
 - M2 screw-head envelopes fit in the collar and clamp counterbores throughout the clamp’s travel. Cover, base, collar and clamp do not intersect.
 - The earlier complete fit check covers all 715 Dream V3 electronics solids. For this bridge update, the unchanged source stock was verified by SHA256 and the union feature graph was checked; both entire bridge-patch envelopes were then checked against all 718 retained electronics/accessory solids, with no new collisions. Conservative minimum enclosure side clearance remains **6.5069 mm**, meeting the 5 mm requirement.
 - The only electronics intersection is the existing 14.062 mm³ overlap of the old Orange Pi reference with the preserved slit column. The user previously confirmed the physical Orange Pi sits higher and explicitly requested this slit position. That reference has deliberately not been moved by an invented offset.
@@ -74,6 +87,6 @@ Use the new V4 STLs in a new PreForm job. Orient and support parts so supports d
 - White V5 impact performance, nut pull-out strength and final cable fit require physical testing. The design does not imply a measured strength rating.
 - The FreeCAD desktop connection remained unreliable during this revision. Native FreeCAD Fillet/Part operations, file reopening and geometry checks are used; previews are rendered from the actual CAD triangles.
 
-The previous V4 revisions are archived at `v4_support/superseded/V4-before-smooth-fillets-four-corner-vents.zip` and `v4_support/superseded/V4-before-bridge-joint-fillets.zip`.
+The previous V4 revisions are archived at `v4_support/superseded/V4-before-smooth-fillets-four-corner-vents.zip` and `v4_support/superseded/V4-before-bridge-joint-fillets.zip`. The pre-dense-vent top is archived in `v4_support/superseded/V4-before-dense-vents-switch-cap-20261124.zip`.
 
-Detailed reports: `v4_support/generated/validation.json` and `fastener-validation.json`. No changes were made to the V3 deliverables.
+Detailed current top report: `v4_support/top_airflow_update/validation.json`; combined report: `v4_support/generated/validation.json`. No changes were made to the V3 deliverables.

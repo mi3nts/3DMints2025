@@ -1,0 +1,10 @@
+{'dx': 0, 'actuator_overlap': 0.0, 'housing_overlap': 0.0, 'guide_overlap': 0.0}
+{'dx': -1, 'actuator_overlap': 0.0, 'housing_overlap': 0.0, 'guide_overlap': 0.0}
+{'dx': -2, 'actuator_overlap': 0.0, 'housing_overlap': 0.0, 'guide_overlap': 0.0}
+{'dx': -3, 'actuator_overlap': 0.0, 'housing_overlap': 0.0, 'guide_overlap': 0.0}
+{'dx': -4, 'actuator_overlap': 0.0, 'housing_overlap': 0.0, 'guide_overlap': 0.0}
+Seated and withdrawn contact checks
+-0.2 0.28320000000001466
+0.25 0.28726666666667733
+0.5 0.34429090909092885
+1.0 0.34429090909092885

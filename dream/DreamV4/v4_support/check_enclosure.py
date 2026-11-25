@@ -3,7 +3,7 @@ sys.path.append('/Applications/FreeCAD.app/Contents/Resources/lib')
 import FreeCAD as A,Part
 V=A.Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'v4_support','generated')
-D=A.openDocument(os.path.join(ROOT,'dreamV2.FCStd'))
+D=A.openDocument(os.path.join(os.path.dirname(ROOT),'DreamV2','dreamV2.FCStd'))
 def load(n):s=Part.Shape();s.read(os.path.join(OUT,n+'.brep'));return s
 def sh(o):
  s=o.Shape.copy();s.Placement=o.getGlobalPlacement().multiply(o.Placement.inverse()).multiply(s.Placement);return s

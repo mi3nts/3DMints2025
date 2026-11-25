@@ -22,7 +22,7 @@ mid_nut=next(c for c in fast['nut_checks'] if c['label']=='M3 -10.0 -0.48')
 assert mid_nut['seated_overlap']<.001 and mid_nut['insertion_overlap']<.001 and mid_nut['rotation30_blocked_volume']>.01
 assert not clampcheck['electronics_collisions']
 report['shape_checks']['USBClamp']=clampcheck
-SOURCE=os.path.join(ROOT,'dreamV3-enclosure.FCStd')
+SOURCE=os.path.join(os.path.dirname(ROOT),'DreamV3','dreamV3-enclosure.FCStd')
 D=A.openDocument(SOURCE);D.Label='DREAM V4 — smooth fillets / four-corner vents / captured nuts'
 labels={'TopRevised':'Top V4 — four-corner vents and M3 nut seats','BaseRevised':'Base V4 — smooth structural fillets and captured nuts','USBRetainingCollar':'USB-C flush retaining collar — M2 nuts','USBClamp':'USB-C recessed-head adjustable clamp','CozirSpacer1':'CozIR spacer 1','CozirSpacer2':'CozIR spacer 2','IPSSpacer':'IPS7100 spacer'}
 def meta(o,n,v,typ='App::PropertyString'):
@@ -120,7 +120,7 @@ for kind,names in [('Base',['BaseRevised','CozirSpacer1','CozirSpacer2','IPSSpac
 if '--base-only' not in sys.argv:
  S=A.newDocument('DreamV4NutFitCoupon');o=S.addObject('Part::Feature','NutFitCoupon');o.Shape=load('NutFitCoupon');S.recompute();S.saveAs(os.path.join(ROOT,'dreamV4-NutFitCoupon.FCStd'));A.closeDocument(S.Name)
 # Logo is unchanged; byte-identical printable mesh.
-shutil.copyfile(os.path.join(ROOT,'dreamV3-MintsIcon.stl'),os.path.join(ROOT,'dreamV4-MintsIcon.stl'))
+shutil.copyfile(os.path.join(os.path.dirname(ROOT),'DreamV3','dreamV3-MintsIcon.stl'),os.path.join(ROOT,'dreamV4-MintsIcon.stl'))
 mesh_checks={}
 for name in list(labels)+['MintsIcon','NutFitCoupon']:
  path=os.path.join(ROOT,'dreamV4-'+name+'.stl');m=Mesh.Mesh(path);pts,facets=m.Topology

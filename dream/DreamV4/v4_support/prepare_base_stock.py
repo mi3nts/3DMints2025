@@ -5,7 +5,7 @@ import FreeCAD as App,Part,MeshPart,Mesh
 V=App.Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'v4_support/generated')
 P=json.load(open(os.path.join(ROOT,'v4_support/parameters.json')))
-D=App.openDocument(os.path.join(ROOT,'dreamV2.FCStd'))
+D=App.openDocument(os.path.join(os.path.dirname(ROOT),'DreamV2','dreamV2.FCStd'))
 s=open(os.path.join(ROOT,'v4_support/build_enclosure.py')).read()
 def source(n):
  o=D.getObject(n);a=o.Shape.copy();a.Placement=o.getGlobalPlacement().multiply(o.Placement.inverse()).multiply(a.Placement);return a

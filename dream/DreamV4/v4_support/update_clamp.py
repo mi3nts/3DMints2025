@@ -12,7 +12,7 @@ clamp.exportBrep(os.path.join(OUT,'USBClamp.brep'))
 ps=clamp.copy();ps.rotate(V(0,0,0),V(1,0,0),90);b=ps.BoundBox;ps.translate(V(-b.XMin,-b.YMin,-b.ZMin))
 m=MeshPart.meshFromShape(Shape=ps,LinearDeflection=.04,AngularDeflection=.12,Relative=False)
 assert m.isSolid();m.write(os.path.join(ROOT,'dreamV4-USBClamp.stl'))
-D=App.openDocument(os.path.join(ROOT,'dreamV3-enclosure.FCStd'))
+D=App.openDocument(os.path.join(os.path.dirname(ROOT),'DreamV3','dreamV3-enclosure.FCStd'))
 collisions=[]
 for o in D.DreamV3.OutListRecursive:
  if not hasattr(o,'Shape') or not o.Shape.Solids:continue

@@ -78,10 +78,10 @@ def panel(index, title, subtitle, names, camera):
         pixels[ylo:yhi+1,xlo:xhi+1][mask]=rgb[i]
     im.paste(Image.fromarray(pixels),(x0*S,y0*S))
 
-panel(0,'Cover exterior','Four-corner stretch · flush USB-C collar',
-      ['TopRevised','USBRetainingCollar','MintsIcon'],[1,-2.6,1.6])
-panel(1,'Cover interior','M3 corner nut slots · M2 USB fasteners',
-      ['TopRevised','USBRetainingCollar','USBClamp','MintsIcon'],[-1,2.8,1.5])
+panel(0,'Cover exterior','Denser fabric vents · flush USB-C collar',
+      ['TopRevised','USBRetainingCollar','SwitchExtension','MintsIcon'],[1,-2.6,1.6])
+panel(1,'Cover interior','Clip-on switch cap · M3 corner nut slots',
+      ['TopRevised','USBRetainingCollar','USBClamp','SwitchExtension','MintsIcon'],[-1,2.8,1.5])
 panel(2,'Bottom interior','Smooth root fillets · rounded support ribs',
       ['BaseRevised'],[.7,-2.6,1.8])
 text(38,813,'M3 nut seats  5.80 AF × 2.70     |     M2 nut seats  4.30 AF × 1.90     |     Side clearance  ≈6.51',23)

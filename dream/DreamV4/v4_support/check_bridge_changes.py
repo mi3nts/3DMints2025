@@ -23,7 +23,7 @@ tool=load('BaseFunctionalCuts')
 patches=[o.Shape.cut(tool).removeSplitter() for o in roots[1:]]
 for p in patches:assert p.isValid() and not p.isNull()
 print('Unchanged source stock verified; two conservative bridge patches prepared',flush=True)
-D=A.openDocument(os.path.join(ROOT,'dreamV3-enclosure.FCStd'))
+D=A.openDocument(os.path.join(os.path.dirname(ROOT),'DreamV3','dreamV3-enclosure.FCStd'))
 checked=0;collisions=[]
 for o in D.DreamV3.OutListRecursive:
  if not hasattr(o,'Shape') or not o.Shape.Solids:continue

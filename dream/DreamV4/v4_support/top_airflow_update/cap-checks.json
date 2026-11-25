@@ -1,0 +1,32 @@
+[
+  {
+    "dx": 0,
+    "actuator_overlap": 0.0,
+    "housing_overlap": 0.0,
+    "guide_overlap": 0.0
+  },
+  {
+    "dx": -1,
+    "actuator_overlap": 0.0,
+    "housing_overlap": 0.0,
+    "guide_overlap": 0.0
+  },
+  {
+    "dx": -2,
+    "actuator_overlap": 0.0,
+    "housing_overlap": 0.0,
+    "guide_overlap": 0.0
+  },
+  {
+    "dx": -3,
+    "actuator_overlap": 0.0,
+    "housing_overlap": 0.0,
+    "guide_overlap": 0.0
+  },
+  {
+    "dx": -4,
+    "actuator_overlap": 0.0,
+    "housing_overlap": 0.0,
+    "guide_overlap": 0.0
+  }
+]

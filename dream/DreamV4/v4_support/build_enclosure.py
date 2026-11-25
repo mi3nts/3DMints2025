@@ -10,7 +10,7 @@ V=App.Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,'v4_support','generated')
 os.makedirs(OUT,exist_ok=True)
-SOURCE=os.path.join(ROOT,'dreamV2.FCStd')
+SOURCE=os.path.join(os.path.dirname(ROOT),'DreamV2','dreamV2.FCStd')
 D=App.openDocument(SOURCE)
 config=os.path.join(ROOT,'v4_support','parameters.json')
 P=json.load(open(config))
@@ -129,7 +129,7 @@ collar=collar.cut(slot_z(usb_x,usb_y,P['usb_throat_width'],P['usb_throat_height'
 for x in [-35.,-9.]:
  top=top.cut(nut_tool(V(x,12,68.5),V(0,0,-1),'M2',V(0,1,0),depth=2.4,entry=12,label='USB collar '+str(x)))
  collar=collar.cut(cyl(1.2,5,(x,12,68.5),V(0,0,1)))
- collar=collar.cut(cyl(2.15,2.3,(x,12,70.8),V(0,0,1)))
+ collar=collar.cut(cyl(2.15,2.1,(x,12,71.0),V(0,0,1)))
 # Captured clamp nuts load sideways from the front of the cradle.
 for x in [-34.5,-9.5]:
  top=top.cut(nut_tool(V(x,22,58),V(0,-1,0),'M2',V(0,0,-1),depth=2.4,entry=10,label='USB clamp '+str(x)))
